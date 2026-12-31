@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-tenant-acl-filter-verifier"
+version = "0.1.0"
+description = "Verifies that vector/graph retrieval query plans inject mandatory tenant/RBAC metadata predicates and rejects cross-tenant document leakage before generation"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+rag-tenant-acl-filter-verifier = "rag_tenant_acl_filter_verifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rag_tenant_acl_filter_verifier*"]
